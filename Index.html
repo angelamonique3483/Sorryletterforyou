@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heyaa, here's a little message for you♡</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Pure Soft Pink & Sky/Baby Blue Palette - Zero Violet/Purple */
+    :root {
+      --pink-50: #fff0f7;
+      --pink-100: #ffd6e8;
+      --pink-400: #ff85b8;
+      --pink-500: #ff69b4;
+      --blue-50: #e6f4ff;
+      --blue-100: #bae0ff;
+      --blue-400: #69b1ff;
+      --blue-500: #4096ff;
+      --ink: #243447;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff0f7 0%, #ffd6e8 32%, #e6f4ff 68%, #bae0ff 100%);
+      background-size: 200% 200%;
+      animation: bgShift 14s ease-in-out infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .font-serif-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* Ambient Soft Glowing Blobs */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(65px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+    }
+
+    .blob-pink {
+      width: 320px;
+      height: 320px;
+      background: #ff85b8;
+      top: -60px;
+      left: -60px;
+    }
+
+    .blob-blue {
+      width: 340px;
+      height: 340px;
+      background: #69b1ff;
+      bottom: -70px;
+      right: -60px;
+      animation-delay: -6s;
+    }
+
+    .blob-center {
+      width: 240px;
+      height: 240px;
+      background: #ffd6e8;
+      top: 42%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+    }
+
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.08); }
+    }
+
+    /* Multi-Layered Floating Hearts */
+    @keyframes floatHeartUp {
+      0% {
+        transform: translateY(108vh) translateX(0px) rotate(-10deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-op, 0.85);
+      }
+      50% {
+        transform: translateY(48vh) translateX(var(--sway, 18px)) rotate(6deg) scale(1);
+      }
+      88% {
+        opacity: var(--max-op, 0.85);
+      }
+      100% {
+        transform: translateY(-14vh) translateX(calc(var(--sway, 18px) * -0.7)) rotate(14deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      animation: floatHeartUp linear infinite;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Gentle Heart Burst Particles */
+    @keyframes burstParticle {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.2) rotate(var(--brot));
+        opacity: 0;
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10001;
+      animation: burstParticle 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle Floating Emblem on Landing Card */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .bob-emblem {
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+
+    /* Glowing Pink-to-Blue Button */
+    @keyframes pulseShadow {
+      0%, 100% {
+        box-shadow: 0 12px 28px -6px rgba(255, 105, 150, 0.55), 0 4px 12px rgba(64, 150, 255, 0.25);
+      }
+      50% {
+        box-shadow: 0 16px 34px -4px rgba(64, 150, 255, 0.6), 0 6px 16px rgba(255, 133, 184, 0.45);
+      }
+    }
+
+    .tap-btn {
+      background: linear-gradient(135deg, #ff85b8 0%, #ff69b4 45%, #69b1ff 80%, #4096ff 100%);
+      animation: pulseShadow 3.5s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .tap-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.04);
+    }
+
+    .tap-btn:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    /* ==========================================================================
+       BULLETPROOF PURE-CSS + JS POP-UP MODAL MECHANISM
+       Uses native <input type="checkbox" id="letterToggle"> sibling selector
+       so tapping "Tap to read ♡" ALWAYS opens/closes instantaneously without
+       any JS timing or visibility-stuck bugs in sandboxed iframes.
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(255, 240, 248, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      transform: translateY(24px) scale(0.92);
+      opacity: 0;
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Open State via Checkbox Checked OR .active Class */
+    #letterToggle:checked ~ .modal-overlay,
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #letterToggle:checked ~ .modal-overlay .modal-card,
+    .modal-overlay.active .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Subtle Landing Card Recede When Modal Opens */
+    .landing-wrapper {
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #letterToggle:checked ~ .landing-wrapper {
+      transform: scale(0.96);
+      opacity: 0.55;
+    }
+
+    /* Custom Soft Scrollbar inside Message Box */
+    .message-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .message-scroll::-webkit-scrollbar-track {
+      background: rgba(230, 244, 255, 0.6);
+      border-radius: 9999px;
+    }
+    .message-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff85b8, #69b1ff);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen p-4 sm:p-6">
+
+  <!-- Native Hidden Checkbox State Controller (100% Reliable Pop-up Trigger) -->
+  <input type="checkbox" id="letterToggle" style="display: none;" aria-hidden="true" />
+
+  <!-- Ambient Soft Pink & Blue Light Blobs -->
+  <div class="ambient-blob blob-pink" aria-hidden="true"></div>
+  <div class="ambient-blob blob-blue" aria-hidden="true"></div>
+  <div class="ambient-blob blob-center" aria-hidden="true"></div>
+
+  <!-- Floating Pink & Blue Hearts Layer -->
+  <div id="heartsLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-[2]" aria-hidden="true"></div>
+
+  <!-- Main Landing View -->
+  <div class="landing-wrapper relative z-10 flex-1 flex flex-col justify-between min-h-[calc(100vh-3rem)]">
+    <!-- Top Soft Pill -->
+    <header class="w-full flex justify-center pt-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white shadow-sm">
+        <span class="text-[#ff69b4] text-xs">♥</span>
+        <span class="text-xs font-semibold tracking-wide text-[#243447]/80">For you,a sorry message</span>
+        <span class="text-[#4096ff] text-xs">♡</span>
+      </div>
+    </header>
+
+    <!-- Centered Frosted Glass Card -->
+    <main class="flex-1 flex items-center justify-center my-auto py-8">
+      <section class="w-full max-w-md rounded-[2.25rem] bg-gradient-to-br from-[#ff85b8]/55 via-white/90 to-[#69b1ff]/55 p-[2px] shadow-[0_24px_56px_-14px_rgba(64,150,255,0.28)]">
+        <div class="relative w-full h-full rounded-[calc(2.25rem-2px)] bg-white/82 backdrop-blur-xl px-7 py-10 sm:px-10 sm:py-12 text-center overflow-hidden">
+          
+          <!-- Decorative Corner Hearts -->
+          <span class="absolute top-4 left-5 text-[#ff85b8]/55 text-base select-none" aria-hidden="true">♡</span>
+          <span class="absolute top-4 right-5 text-[#69b1ff]/55 text-base select-none" aria-hidden="true">♥</span>
+          <span class="absolute bottom-4 left-6 text-[#69b1ff]/45 text-sm select-none" aria-hidden="true">♥</span>
+          <span class="absolute bottom-4 right-6 text-[#ff85b8]/45 text-sm select-none" aria-hidden="true">♡</span>
+
+          <!-- Floating Pink & Blue Heart Emblem -->
+          <div class="bob-emblem mx-auto mb-6 w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#ffd6e8] via-white to-[#bae0ff] p-[2px] shadow-md">
+            <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center gap-1 text-2xl">
+              <span class="text-[#ff69b4]">♥</span>
+              <span class="text-[#4096ff] text-lg">♡</span>
+            </div>
+          </div>
+
+          <!-- Exact Requested Title -->
+          <h1 class="font-display text-2xl sm:text-[1.8rem] font-bold leading-snug text-[#243447] mb-3">
+            Heyaa, here's a little message for you♡
+          </h1>
+
+          <p class="text-sm text-[#243447]/65 mb-8 max-w-xs mx-auto leading-relaxed">
+            Tap below,when you're ready.
+          </p>
+
+          <!-- Pure HTML Label Linked Directly to #letterToggle + JS Heart Burst -->
+          <label
+            for="letterToggle"
+            role="button"
+            tabindex="0"
+            onclick="triggerOpenEffects()"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('letterToggle').checked=true;triggerOpenEffects();}"
+            class="tap-btn inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full text-white font-display font-bold text-base tracking-wide cursor-pointer select-none"
+          >
+            <span>Tap to read ♡</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle Bottom Note -->
+    <footer class="pb-1 text-center">
+      <span class="text-xs font-medium text-[#243447]/50">Written with love and sincerely</span>
+    </footer>
+  </div>
+
+  <!-- Pop-up Message Overlay -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="popupGreeting">
+    <!-- Full-screen Backdrop Label so Tapping Outside Smoothly Closes the Modal -->
+    <label for="letterToggle" onclick="syncCloseState()" class="fixed inset-0 cursor-pointer" aria-label="Close message backdrop"></label>
+
+    <!-- Pop-up Card -->
+    <div class="modal-card rounded-[2.25rem] bg-gradient-to-br from-[#ff85b8]/70 via-white to-[#69b1ff]/70 p-[2px] shadow-[0_30px_70px_-15px_rgba(36,52,71,0.28)]">
+      <div class="relative w-full rounded-[calc(2.25rem-2px)] bg-white/96 backdrop-blur-2xl p-6 sm:p-8 overflow-hidden">
+        
+        <!-- Soft Pink-to-Blue Top Accent Ribbon -->
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#ff85b8] via-[#ff69b4] to-[#4096ff]"></div>
+
+        <!-- Subtle Floating Corner Hearts Inside Card -->
+        <span class="pointer-events-none select-none absolute -bottom-2 -right-1 text-5xl text-[#bae0ff]/35" aria-hidden="true">♡</span>
+        <span class="pointer-events-none select-none absolute top-14 right-5 text-xl text-[#ffd6e8]/70" aria-hidden="true">♥</span>
+
+        <!-- Card Top Row -->
+        <div class="flex items-center justify-between mb-4 pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#fff0f7] to-[#e6f4ff] border border-[#ffd6e8]/80 text-xs font-bold text-[#243447]/80">
+            <span class="text-[#ff69b4]">♥</span> A little note <span class="text-[#4096ff]">♡</span>
+          </span>
+
+          <!-- Top-Right Close Button -->
+          <label
+            for="letterToggle"
+            onclick="syncCloseState()"
+            role="button"
+            tabindex="0"
+            aria-label="Close message"
+            class="w-9 h-9 rounded-full bg-[#fff0f7] hover:bg-[#e6f4ff] border border-[#ffd6e8] text-[#243447]/75 hover:text-[#243447] flex items-center justify-center text-sm font-bold transition-colors cursor-pointer select-none"
+          >
+            ×
+          </label>
+        </div>
+
+        <!-- Warm Greeting Header -->
+        <h2 id="popupGreeting" class="font-serif-italic text-2xl sm:text-[1.7rem] font-semibold text-[#243447] mb-3">
+          Heyaa, I’m really sorry…
+        </h2>
+
+        <!-- Exact User Message (Unchanged Character-for-Character) -->
+        <div class="message-scroll max-h-[50vh] overflow-y-auto pr-2 mb-6 rounded-2xl bg-gradient-to-br from-[#fff0f7]/70 via-white/80 to-[#e6f4ff]/70 p-4 sm:p-5 border border-[#bae0ff]/45">
+          <p class="text-[15px] sm:text-base leading-[1.85] text-[#243447] font-normal whitespace-pre-line">I'm soo sorry dadiy sa mga maraming pagkukulangan ko sayo katulad ng hindi mo na nararamdaman yung affection ko of how much i love you,and those words na hindi ko masabi sayo personally,sorry din kung naging unfair ako and selfish to the point na hindi na kita naiisip while im busy protecting my ego,hindi mo deserve iyon,siguro natatakot din ako na when i shown you too much me,too much love,magsasawa ka saakin, and i wanna remind you to na mahal na mahal kita with all my heart♡ෆ</p>
+        </div>
+
+        <!-- Card Footer & Close Button -->
+        <div class="pt-3 border-t border-[#bae0ff]/50 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-[#243447]/55">Always yours,</p>
+            <p class="font-serif-italic text-lg font-semibold text-[#243447]">
+              With all my heart <span class="text-[#ff69b4]">♥</span><span class="text-[#4096ff]">♡</span>
+            </p>
+          </div>
+
+          <label
+            for="letterToggle"
+            onclick="syncCloseState()"
+            role="button"
+            tabindex="0"
+            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#ffd6e8] to-[#bae0ff] hover:from-[#ff85b8]/45 hover:to-[#69b1ff]/45 active:scale-95 text-sm font-display font-bold text-[#243447] shadow-sm transition-all cursor-pointer select-none"
+          >
+            Close ♡
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Script at Bottom of Body for Floating Hearts, Heart Burst & Active Class Sync -->
+  <script>
+    (function initFloatingHearts() {
+      var layer = document.getElementById('heartsLayer');
+      if (!layer) return;
+
+      var palette = ['#ff85b8', '#ff69b4', '#ffd6e8', '#69b1ff', '#4096ff', '#bae0ff'];
+      var glyphs = ['♡', '♥', '♡', '♥', 'ෆ'];
+      var totalHearts = 44;
+
+      for (var i = 0; i < totalHearts; i++) {
+        var heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = glyphs[i % glyphs.length];
+
+        var size = 12 + Math.floor(Math.random() * 22); // Small, medium, large
+        var leftPos = (Math.random() * 98).toFixed(2);
+        var duration = (11 + Math.random() * 14).toFixed(2);
+        var delay = (-Math.random() * 22).toFixed(2);
+        var sway = ((Math.random() * 36) - 18).toFixed(0) + 'px';
+        var maxOp = (0.48 + Math.random() * 0.42).toFixed(2);
+
+        heart.style.left = leftPos + '%';
+        heart.style.fontSize = size + 'px';
+        heart.style.color = palette[i % palette.length];
+        heart.style.animationDuration = duration + 's';
+        heart.style.animationDelay = delay + 's';
+        heart.style.setProperty('--sway', sway);
+        heart.style.setProperty('--max-op', maxOp);
+
+        layer.appendChild(heart);
+      }
+    })();
+
+    function burstPinkAndBlueHearts() {
+      var palette = ['#ff85b8', '#ff69b4', '#69b1ff', '#4096ff', '#ffd6e8', '#bae0ff'];
+      var glyphs = ['♥', '♡', 'ෆ'];
+      var count = 20;
+
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement('span');
+        p.className = 'burst-heart';
+        p.textContent = glyphs[i % glyphs.length];
+        p.style.color = palette[i % palette.length];
+        p.style.fontSize = (15 + Math.random() * 14) + 'px';
+
+        var angle = ((Math.PI * 2 * i) / count) + (Math.random() * 0.25);
+        var radius = 95 + Math.random() * 135;
+        p.style.setProperty('--bx', (Math.cos(angle) * radius).toFixed(1) + 'px');
+        p.style.setProperty('--by', (Math.sin(angle) * radius).toFixed(1) + 'px');
+        p.style.setProperty('--brot', ((Math.random() * 50) - 25).toFixed(0) + 'deg');
+
+        document.body.appendChild(p);
+        setTimeout(function (node) {
+          if (node && node.parentNode) {
+            node.parentNode.removeChild(node);
+          }
+        }, 1000, p);
+      }
+    }
+
+    function triggerOpenEffects() {
+      var overlay = document.getElementById('modalOverlay');
+      if (overlay) {
+        overlay.classList.add('active');
+      }
+      burstPinkAndBlueHearts();
+    }
+
+    function syncCloseState() {
+      var overlay = document.getElementById('modalOverlay');
+      if (overlay) {
+        overlay.classList.remove('active');
+      }
+    }
+
+    // Keep checkbox and .active class synchronized & support Escape key
+    var toggleBox = document.getElementById('letterToggle');
+    if (toggleBox) {
+      toggleBox.addEventListener('change', function () {
+        var overlay = document.getElementById('modalOverlay');
+        if (!overlay) return;
+        if (toggleBox.checked) {
+          overlay.classList.add('active');
+        } else {
+          overlay.classList.remove('active');
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var box = document.getElementById('letterToggle');
+        if (box) box.checked = false;
+        syncCloseState();
+      }
+    });
+  </script>
+</body>
+  </html>
